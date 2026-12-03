@@ -21,8 +21,8 @@ public class TodoList {
 
     public void completeTask(int taskIndex) {
         if (taskIndex >= 0 && taskIndex < tasks.size()) {
-            tasks.get(taskIndex).complete();
             if (!tasks.get(taskIndex).isCompleted()) {
+                tasks.get(taskIndex).complete();
                 finishedTasks++;
             }
         }
@@ -62,15 +62,23 @@ public class TodoList {
         for (int i = 0; i < tasks.size(); i++) {
             sb.append(i + 1);
             sb.append(". ");
-	    String checked = "[ ] ";
-            if(tasks.get(i).isCompleted()) {
+            String checked = "[ ] ";
+            if (tasks.get(i).isCompleted()) {
                 checked = "[X] ";
             }
-	    sb.append(checked);
+            sb.append(checked);
             sb.append(tasks.get(i).getDescription());
             sb.append("\n");
         }
         return sb.toString().trim();
 
+    }
+
+    public void removeTask(int index) {
+        if (tasks.get(index).isCompleted()) {
+            finishedTasks--;
+        }
+        tasks.remove(index);
+        nbrOfTasks--;
     }
 }
